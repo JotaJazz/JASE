@@ -4,10 +4,10 @@
 //! test_games_bf1942.py, test_ut2004.py y test_valve.py; más el lanzamiento real sin shell.
 mod support;
 
-use jase_core::games::{GameDef, LaunchStyle, game};
+use jase_core::games::{GAMES, GameDef, LaunchStyle, game};
 use jase_core::launcher::{
     LaunchCommand, LaunchError, build_launch_command, is_mod_name, is_wad_name, launch,
-    shlex_split, spawn_command, steam_url, wine_wrapper,
+    shlex_split, spawn_command, steam_applaunch_argv, steam_url, wine_wrapper,
 };
 use jase_core::models::ServerAddress;
 use proptest::prelude::*;
@@ -261,6 +261,42 @@ fn steam_copy_of_jka_gets_steam_app_id() {
             ("SteamAppId", "6020".to_owned()),
             ("SteamGameId", "6020".to_owned())
         ]
+    );
+}
+
+#[test]
+fn steam_copy_of_cod1_goes_through_steam_applaunch() {
+    // `SteamAppId` no basta: el CoDMP.exe de Steam abierto a mano da «Failed to find Steam.».
+    // Steam abre CoDSP.exe con los argumentos y CoD 1.5x pasa a CoDMP.exe.
+    let exe = "I:\\SteamLibrary\\steamapps\\common\\Call of Duty\\CoDMP.exe";
+    let (argv, _) = cmd("cod1", exe, &a(), Some("pw"));
+    let steam = "C:\\Program Files (x86)\\Steam\\steam.exe";
+    let mut want = v(&[steam, "-applaunch", "2620"]);
+    want.extend(argv[1..].iter().cloned());
+    assert!(want.contains(&"+connect".to_owned()) && want.contains(&"pw".to_owned()));
+    assert_eq!(
+        steam_applaunch_argv(g("cod1"), exe, &argv, Some(steam)),
+        Some(want)
+    );
+    // Sin Steam, una copia de disco o un juego al que le basta `SteamAppId`: el exe directo.
+    assert_eq!(steam_applaunch_argv(g("cod1"), exe, &argv, None), None);
+    let disc = "C:\\Games\\Call of Duty\\CoDMP.exe";
+    assert_eq!(
+        steam_applaunch_argv(g("cod1"), disc, &argv, Some(steam)),
+        None
+    );
+    let jka = "C:\\steamapps\\common\\Jedi Academy\\GameData\\jamp.exe";
+    assert_eq!(
+        steam_applaunch_argv(g("jka"), jka, &argv, Some(steam)),
+        None
+    );
+    assert_eq!(
+        GAMES
+            .iter()
+            .filter(|x| x.steam_applaunch)
+            .map(|x| (x.id, x.steam_appid))
+            .collect::<Vec<_>>(),
+        vec![("cod1", 2620)]
     );
 }
 

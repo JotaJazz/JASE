@@ -48,6 +48,10 @@ The Steam games (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garry's Mod) have 
 
 ## Technical notes
 
+### Call of Duty from Steam
+
+Steam's `CoDMP.exe` only starts when Steam opens it, and Steam always opens `CoDSP.exe`, the singleplayer game. When the game folder is inside a Steam library (`steamapps`), JASE runs `steam.exe -applaunch 2620 +connect ip:port`, and [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) starts `CoDMP.exe` from `CoDSP.exe` with the same arguments. Without CoD 1.5x, Steam opens singleplayer.
+
 ### Medal of Honor and OpenMoHAA
 
 Set the game folder: the one containing `MOHAA.exe` (Spearhead: `moh_spearhead.exe`; Breakthrough: `moh_breakthrough.exe`) or, with OpenMoHAA, the one containing its launchers. If that folder has the variant's OpenMoHAA launcher (`launch_openmohaa_base.exe` for AA, `launch_openmohaa_spearhead.exe` for Spearhead and `launch_openmohaa_breakthrough.exe` for Breakthrough), JASE uses it even if the folder still has `MOHAA.exe`: choosing an OpenMoHAA folder means choosing OpenMoHAA. Without a launcher the original exe is used; if that is missing too, AA falls back to `openmohaa.exe`. Settings shows the chosen executable (e.g. "✓ launch_openmohaa_base.exe"). The launchers pass the arguments on to `openmohaa.exe`, adding `+set com_target_game N`.

@@ -34,6 +34,8 @@ pub static GAMES: &[GameDef] = &[
         known_versions: &["1.1", "1.2", "1.3", "1.4", "1.5"],
         default_version: "1.5",
         exe_relpath: "CoDMP.exe",
+        steam_appid: 2620,
+        steam_applaunch: true,
         gametracker_id: "cod",
         cod_loadscreens: true,
         mod_key: "fs_game",
