@@ -1,6 +1,10 @@
-# JASE 2.2.0
+# JASE 2.2.1
 
 **Jimmy's All Seeing Eye** is a game server browser in the spirit of the classic All-Seeing Eye. It queries the master servers, lists servers with name, map, players and ping, and launches the game already connected with a double click.
+
+## What's new in 2.2.1
+
+- **Call of Duty from Steam joins servers.** Steam's `CoDMP.exe` closed with "Failed to find Steam." when JASE opened it. With the game folder in a Steam library, JASE now asks Steam to start it (`steam.exe -applaunch 2620 +connect …`). Steam always opens singleplayer from there, so this needs [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x/releases) 2049 or later, which switches to multiplayer with the same arguments; without it, Steam opens singleplayer.
 
 ## What's new in 2.2.0
 
@@ -58,9 +62,9 @@ The Steam-listed games (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garry's Mod
 
 ## Downloads
 
-- **`JASE-2.2.0-setup.exe` — installer (recommended).** Adds a Start menu shortcut (desktop shortcut optional) and an uninstaller in *Settings → Apps*. It installs just for you without admin rights, or for all users if you choose. Installed over 2.1.0, 2.0.0 or 1.3.0, it replaces it in the same folder.
-- **`JASE-2.2.0-win64.zip` — portable.** No install: unzip it anywhere and open `JASE.exe`.
-- **`JASE-2.2.0-x86_64.AppImage` — Linux (experimental).** Make it executable (`chmod +x`) and run it. It browses servers, joins Steam games and opens the other games with Wine (configurable in *Settings → General*; experimental). Settings are stored in `~/.config/jimmys-ase`.
+- **`JASE-2.2.1-setup.exe` — installer (recommended).** Adds a Start menu shortcut (desktop shortcut optional) and an uninstaller in *Settings → Apps*. It installs just for you without admin rights, or for all users if you choose. Installed over 2.2.0, 2.1.0, 2.0.0 or 1.3.0, it replaces it in the same folder.
+- **`JASE-2.2.1-win64.zip` — portable.** No install: unzip it anywhere and open `JASE.exe`.
+- **`JASE-2.2.1-x86_64.AppImage` — Linux (experimental).** Make it executable (`chmod +x`) and run it. It browses servers, joins Steam games and opens the other games with Wine (configurable in *Settings → General*; experimental). Settings are stored in `~/.config/jimmys-ase`.
 
 Either way, your settings are stored in `%APPDATA%\JimmysASE` (nothing is written next to the exe), and uninstalling keeps them.
 
@@ -79,9 +83,13 @@ Please open an issue at https://github.com/JotaJazz/JASE/issues and include the 
 
 <!-- ES -->
 
-# JASE 2.2.0
+# JASE 2.2.1
 
 **Jimmy's All Seeing Eye** es un navegador de servidores de juego al estilo del clásico All-Seeing Eye. Consulta los servidores maestros, lista los servidores con nombre, mapa, jugadores y ping, y lanza el juego ya conectado con doble clic.
+
+## Novedades de la 2.2.1
+
+- **Call of Duty de Steam se une a los servidores.** El `CoDMP.exe` de Steam se cerraba con «Failed to find Steam.» al abrirlo JASE. Con la carpeta del juego en una biblioteca de Steam, JASE ahora le pide a Steam que lo abra (`steam.exe -applaunch 2620 +connect …`). Desde ahí Steam siempre abre el modo un jugador, así que hace falta [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x/releases) 2049 o posterior, que pasa al multijugador con los mismos argumentos; sin él, Steam abre el modo un jugador.
 
 ## Novedades de la 2.2.0
 
@@ -139,9 +147,9 @@ Los juegos listados por Steam (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garr
 
 ## Descargas
 
-- **`JASE-2.2.0-setup.exe`: instalador (recomendado).** Crea un acceso directo en el menú Inicio (el del escritorio es opcional) y un desinstalador en *Configuración → Aplicaciones*. Se instala solo para ti sin permisos de administrador, o para todos los usuarios si lo eliges. Instalado sobre la 2.1.0, la 2.0.0 o la 1.3.0, la reemplaza en la misma carpeta.
-- **`JASE-2.2.0-win64.zip`: portátil.** Sin instalación: descomprímelo donde quieras y abre `JASE.exe`.
-- **`JASE-2.2.0-x86_64.AppImage`: Linux (experimental).** Hazlo ejecutable (`chmod +x`) y ábrelo. Sirve para buscar servidores, unirse a juegos de Steam y abrir los demás juegos con Wine (configurable en *Ajustes → General*; experimental). La configuración se guarda en `~/.config/jimmys-ase`.
+- **`JASE-2.2.1-setup.exe`: instalador (recomendado).** Crea un acceso directo en el menú Inicio (el del escritorio es opcional) y un desinstalador en *Configuración → Aplicaciones*. Se instala solo para ti sin permisos de administrador, o para todos los usuarios si lo eliges. Instalado sobre la 2.2.0, la 2.1.0, la 2.0.0 o la 1.3.0, la reemplaza en la misma carpeta.
+- **`JASE-2.2.1-win64.zip`: portátil.** Sin instalación: descomprímelo donde quieras y abre `JASE.exe`.
+- **`JASE-2.2.1-x86_64.AppImage`: Linux (experimental).** Hazlo ejecutable (`chmod +x`) y ábrelo. Sirve para buscar servidores, unirse a juegos de Steam y abrir los demás juegos con Wine (configurable en *Ajustes → General*; experimental). La configuración se guarda en `~/.config/jimmys-ase`.
 
 En ambos casos la configuración se guarda en `%APPDATA%\JimmysASE` (no se escribe nada junto al exe) y desinstalar no la borra.
 

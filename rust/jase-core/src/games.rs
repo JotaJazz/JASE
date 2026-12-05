@@ -127,9 +127,14 @@ pub struct GameDef {
     pub version_aliases: &'static [(&'static str, &'static str, &'static str)],
     /// Valve: appid del filtro del master (\\appid\\N) y carpeta del mod para -game.
     pub valve_appid: u32,
-    /// Appid de la tienda de Steam de un juego no-Valve (JKA, JK2): su exe de Steam lleva el
-    /// DRM de Steam y, abierto a mano, da «Application load error 5:0000065434».
+    /// Appid de la tienda de Steam de un juego no-Valve (JKA, JK2, CoD): su exe de Steam lleva
+    /// el DRM de Steam y, abierto a mano, da «Application load error 5:0000065434» (JKA) o
+    /// «Failed to find Steam.» (CoD).
     pub steam_appid: u32,
+    /// El exe de Steam solo arranca si lo abre Steam (la variable `SteamAppId` no basta): se
+    /// lanza `steam.exe -applaunch {steam_appid}` con los mismos argumentos. CoD: Steam abre
+    /// CoDSP.exe y CoD 1.5x, al ver `+connect`, abre CoDMP.exe.
+    pub steam_applaunch: bool,
     pub valve_gamedir: &'static str,
     /// Valve: filtro crudo del master; vacío = \\appid\\{valve_appid}. Con `valve_gamedir`
     /// se descartan además los servidores que informan otra carpeta de juego.
@@ -184,6 +189,7 @@ pub(crate) const DEFAULT: GameDef = GameDef {
     version_aliases: &[],
     valve_appid: 0,
     steam_appid: 0,
+    steam_applaunch: false,
     valve_gamedir: "",
     valve_master_filter: "",
     steam_webapi: false,

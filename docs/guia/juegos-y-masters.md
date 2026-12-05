@@ -48,6 +48,10 @@ Los juegos de Steam (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garry's Mod) n
 
 ## Notas técnicas
 
+### Call of Duty de Steam
+
+El `CoDMP.exe` de Steam solo arranca si lo abre Steam, y Steam abre siempre `CoDSP.exe`, el modo un jugador. Con la carpeta del juego dentro de una biblioteca de Steam (`steamapps`), JASE lanza `steam.exe -applaunch 2620 +connect ip:puerto`, y [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) (2049 o posterior) abre `CoDMP.exe` desde `CoDSP.exe` con los mismos argumentos. Sin CoD 1.5x, Steam abre el modo un jugador.
+
 ### Medal of Honor y OpenMoHAA
 
 Indica la carpeta del juego: la que contiene `MOHAA.exe` (Spearhead: `moh_spearhead.exe`; Breakthrough: `moh_breakthrough.exe`) o, con OpenMoHAA, la que contiene sus lanzadores. Si en esa carpeta está el lanzador de OpenMoHAA de la variante (`launch_openmohaa_base.exe` para AA, `launch_openmohaa_spearhead.exe` para Spearhead y `launch_openmohaa_breakthrough.exe` para Breakthrough), JASE lo usa aunque la carpeta conserve `MOHAA.exe`: elegir una carpeta de OpenMoHAA es elegir OpenMoHAA. Sin lanzador, se usa el exe original; si tampoco está, en AA se prueba `openmohaa.exe`. Ajustes muestra el ejecutable elegido (p. ej. «✓ launch_openmohaa_base.exe»). Los lanzadores pasan los argumentos a `openmohaa.exe` añadiendo `+set com_target_game N`.

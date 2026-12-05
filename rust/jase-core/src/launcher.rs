@@ -220,18 +220,48 @@ pub fn steam_url(address: &ServerAddress, password: Option<&str>) -> String {
     }
 }
 
+fn in_steam_library(exe_path: &str) -> bool {
+    exe_path
+        .split(['\\', '/'])
+        .any(|p| casefold(p) == "steamapps")
+}
+
 /// Appid para un exe de una biblioteca de Steam (como lo abre Steam): sin él, el DRM de Steam
 /// de JKA/JK2 corta con «Application load error 5:0000065434».
 fn steam_env(game: &GameDef, exe_path: &str) -> Vec<(&'static str, String)> {
-    if game.steam_appid == 0
-        || !exe_path
-            .split(['\\', '/'])
-            .any(|p| casefold(p) == "steamapps")
-    {
+    if game.steam_appid == 0 || !in_steam_library(exe_path) {
         return Vec::new();
     }
     let appid = game.steam_appid.to_string();
     vec![("SteamAppId", appid.clone()), ("SteamGameId", appid)]
+}
+
+/// `steam.exe -applaunch <appid>` y los argumentos de `argv` (sin su exe), para un exe de una
+/// biblioteca de Steam que solo arranca abierto por Steam (`GameDef::steam_applaunch`).
+/// `None`: el juego no lo necesita, la copia no es de Steam o no hay `steam.exe`.
+pub fn steam_applaunch_argv(
+    game: &GameDef,
+    exe_path: &str,
+    argv: &[String],
+    steam_exe: Option<&str>,
+) -> Option<Vec<String>> {
+    let steam_exe = steam_exe.filter(|_| game.steam_applaunch && in_steam_library(exe_path))?;
+    let mut out = vec![
+        steam_exe.to_owned(),
+        "-applaunch".to_owned(),
+        game.steam_appid.to_string(),
+    ];
+    out.extend(argv.iter().skip(1).cloned());
+    Some(out)
+}
+
+/// `steam.exe` de la instalación de Steam (registro o carpeta por omisión); lee el disco.
+fn find_steam_exe() -> Option<String> {
+    crate::detect::default_steam_roots()
+        .into_iter()
+        .map(|root| std::path::Path::new(&root).join("steam.exe"))
+        .find(|p| p.is_file())
+        .map(|p| p.to_string_lossy().into_owned())
 }
 
 /// Lanza de verdad, sin shell; un hilo espera al hijo para que no quede zombi.
@@ -291,9 +321,18 @@ pub fn launch(
             &[("exe", &game.exe_relpath), ("folder", &install_dir)],
         )));
     };
-    let (mut argv, cwd) = build_launch_command(game, &exe_path, address, password, mod_name);
+    let (mut argv, mut cwd) = build_launch_command(game, &exe_path, address, password, mod_name);
     let wrapper = wrapper.filter(|w| !w.is_empty());
-    if let Some(w) = wrapper
+    let steam = if game.steam_applaunch && wrapper.is_none() {
+        steam_applaunch_argv(game, &exe_path, &argv, find_steam_exe().as_deref())
+    } else {
+        None
+    };
+    let via_steam = steam.is_some();
+    if let Some(steam_argv) = steam {
+        cwd = nt_dirname(&steam_argv[0]);
+        argv = steam_argv;
+    } else if let Some(w) = wrapper
         && exe_path.to_lowercase().ends_with(".exe")
     {
         argv.splice(0..0, w.iter().cloned());
@@ -301,7 +340,11 @@ pub fn launch(
     let cmd = LaunchCommand {
         argv,
         cwd,
-        env: steam_env(game, &exe_path),
+        env: if via_steam {
+            Vec::new()
+        } else {
+            steam_env(game, &exe_path)
+        },
     };
     spawn(&cmd).map_err(|e| match wrapper.and_then(|w| w.first()) {
         Some(program) if e.kind() == io::ErrorKind::NotFound => LaunchError::Message(tr_fmt(
