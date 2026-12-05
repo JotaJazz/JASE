@@ -50,7 +50,7 @@ Los juegos de Steam (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garry's Mod) n
 
 ### Call of Duty de Steam
 
-El `CoDMP.exe` de Steam solo arranca si lo abre Steam, y Steam abre siempre `CoDSP.exe`, el modo un jugador. Con la carpeta del juego dentro de una biblioteca de Steam (`steamapps`), JASE lanza `steam.exe -applaunch 2620 +connect ip:puerto`, y [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) abre `CoDMP.exe` desde `CoDSP.exe` con los mismos argumentos. Sin CoD 1.5x, Steam abre el modo un jugador.
+El `CoDMP.exe` de Steam solo arranca si lo abre Steam, y Steam abre siempre `CoDSP.exe`, el modo un jugador. Con la carpeta del juego dentro de una biblioteca de Steam (`steamapps`), JASE lanza `steam.exe -applaunch 2620 +connect ip:puerto`, y [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) (2049 o posterior) abre `CoDMP.exe` desde `CoDSP.exe` con los mismos argumentos. Sin CoD 1.5x, Steam abre el modo un jugador.
 
 ### Medal of Honor y OpenMoHAA
 

@@ -6,8 +6,8 @@ está en git y en `packaging/release-notes.md`.
 
 ## 2026-12-05 — Call of Duty de Steam por `steam.exe -applaunch`
 - El CoDMP.exe de Steam abierto por JASE corta con «Failed to find Steam.»; probado en Windows: ni `SteamAppId`, ni las variables de Steam, ni `steam.exe` como padre lo evitan, y `-applaunch 2620` siempre abre CoDSP.exe. Un CoDMP.exe hijo del CoDSP.exe de Steam sí arranca, pero muere si el padre termina.
-- `GameDef::steam_applaunch` (solo `cod1`): con la copia bajo `steamapps` se lanza `steam.exe -applaunch 2620 +connect …` (`steam_applaunch_argv`); CoD 1.5x (rama `steam-mp-launch`) pasa de CoDSP.exe a CoDMP.exe y espera. Se quitan los `steam_appid` sin probar de UO, CoD2 y CoD4.
-- Abierto: CoD 1.5x sin publicar; sin él, Steam abre el modo un jugador ([deuda](../hoja-de-ruta/deuda.md)).
+- `GameDef::steam_applaunch` (solo `cod1`): con la copia bajo `steamapps` se lanza `steam.exe -applaunch 2620 +connect …` (`steam_applaunch_argv`); CoD 1.5x 2049 pasa de CoDSP.exe a CoDMP.exe y espera. Se quitan los `steam_appid` sin probar de UO, CoD2 y CoD4.
+- Abierto: sin CoD 1.5x 2049, Steam abre el modo un jugador sin aviso ([deuda](../hoja-de-ruta/deuda.md)).
 
 ## 2026-11-23 — versión 2.2.0
 - `rust/Cargo.toml` pasa a 2.2.0 y `packaging/release-notes.md` describe Flux y PL y los bloques de la ficha; `dev` entra en `master` y se publica con la receta de [publicar](../desarrollo/publicar.md).

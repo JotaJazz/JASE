@@ -31,7 +31,7 @@ Desde Linux no se lanzan juegos de Windows; esto solo se probó con tests.
 
 | Qué | Dónde | Cuándo revisarlo |
 |---|---|---|
-| Call of Duty de Steam (`steam.exe -applaunch 2620`) solo llega al multijugador con un CoD 1.5x que pase de CoDSP.exe a CoDMP.exe (rama `steam-mp-launch` de CoD 1.5x, sin publicar); sin él, Steam abre el modo un jugador. UO, CoD2 y CoD4 de Steam, sin probar | `rust/jase-core/src/launcher.rs` (`steam_applaunch_argv`), `rust/jase-core/src/games_table.rs` | al publicar CoD 1.5x o si se reporta UO, CoD2 o CoD4 |
+| Call of Duty de Steam (`steam.exe -applaunch 2620`) solo llega al multijugador con CoD 1.5x 2049 o posterior, que pasa de CoDSP.exe a CoDMP.exe; sin él, Steam abre el modo un jugador y JASE no avisa. UO, CoD2 y CoD4 de Steam, sin probar | `rust/jase-core/src/launcher.rs` (`steam_applaunch_argv`), `rust/jase-core/src/games_table.rs` | si se reporta |
 | Config bloqueada por otro proceso: no se copia a `.bad` y se pisa al guardar al cerrar (heredado de 1.3.0) | `rust/jase-core/src/config.rs` (`keep_damaged`) | si aparece en la práctica |
 | Si falla la copia del exe en la actualización portátil, puede quedar a medias (heredado de 1.3.0) | `rust/jase-core/src/portable_update.rs` (`updater_script`) | si aparece en la práctica |
 | Con la primera JASE colgada, la segunda sale sin abrir ventana (sin acuse de recibo; como 1.3.0) | `rust/jase/src/single_instance.rs` | si se reporta |
