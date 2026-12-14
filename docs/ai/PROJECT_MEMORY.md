@@ -4,6 +4,11 @@ Solo se agrega arriba; nunca se reescribe lo anterior. Cada etapa: 3 viñetas co
 (plantilla en [DEVELOPMENT_GUIDE](DEVELOPMENT_GUIDE.md)). No es un changelog: el detalle
 está en git y en `packaging/release-notes.md`.
 
+## 2026-12-13 — versión 2.2.2: United Offensive de Steam por `steam.exe -applaunch 2640`
+- `coduo` gana `steam_appid: 2640` y `steam_applaunch`: como `cod1`, la copia bajo `steamapps` se lanza por Steam, que abre CoDUOSP.exe, y CoD 1.5x 2052 pasa a CoDUOMP.exe con los mismos argumentos (probado en Windows con Steam: CoDUOMP sigue vivo y los dos cierran juntos).
+- `rust/Cargo.toml` pasa a 2.2.2; se publica con la receta de [publicar](../desarrollo/publicar.md).
+- Abierto: unirse a un servidor UO real desde JASE, a cargo del dueño.
+
 ## 2026-12-05 — versión 2.2.1
 - `rust/Cargo.toml` pasa a 2.2.1 y `packaging/release-notes.md` suma CoD de Steam por `steam.exe -applaunch` sobre las novedades de la 2.2.0 (que quedó en prerelease); `dev` entra en `master` y se publica con la receta de [publicar](../desarrollo/publicar.md).
 - Abierto: Latest pide confirmación del dueño.

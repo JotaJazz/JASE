@@ -50,7 +50,7 @@ The Steam games (L4D, L4D2, CS: Source, TF2, HL DM, DoD, TFC, Garry's Mod) have 
 
 ### Call of Duty from Steam
 
-Steam's `CoDMP.exe` only starts when Steam opens it, and Steam always opens `CoDSP.exe`, the singleplayer game. When the game folder is inside a Steam library (`steamapps`), JASE runs `steam.exe -applaunch 2620 +connect ip:port`, and [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) (2049 or later) starts `CoDMP.exe` from `CoDSP.exe` with the same arguments. Without CoD 1.5x, Steam opens singleplayer.
+Steam's `CoDMP.exe` only starts when Steam opens it, and Steam always opens `CoDSP.exe`, the singleplayer game. When the game folder is inside a Steam library (`steamapps`), JASE runs `steam.exe -applaunch 2620 +connect ip:port`, and [CoD 1.5x](https://github.com/JotaJazz/CoD-1.5x) (2049 or later) starts `CoDMP.exe` from `CoDSP.exe` with the same arguments. Without CoD 1.5x, Steam opens singleplayer. United Offensive works the same way: `steam.exe -applaunch 2640 +connect ip:port`, and CoD 1.5x 2052 or later starts `CoDUOMP.exe` from `CoDUOSP.exe`.
 
 ### Medal of Honor and OpenMoHAA
 

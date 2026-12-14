@@ -54,6 +54,8 @@ pub static GAMES: &[GameDef] = &[
         known_versions: &["1.41", "1.51"],
         default_version: "1.51",
         exe_relpath: "CoDUOMP.exe",
+        steam_appid: 2640,
+        steam_applaunch: true,
         gametracker_id: "uo",
         cod_loadscreens: true,
         short_name: "CoD: United Offensive",

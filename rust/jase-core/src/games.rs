@@ -133,7 +133,7 @@ pub struct GameDef {
     pub steam_appid: u32,
     /// El exe de Steam solo arranca si lo abre Steam (la variable `SteamAppId` no basta): se
     /// lanza `steam.exe -applaunch {steam_appid}` con los mismos argumentos. CoD: Steam abre
-    /// CoDSP.exe y CoD 1.5x, al ver `+connect`, abre CoDMP.exe.
+    /// CoDSP.exe y CoD 1.5x, al ver `+connect`, abre CoDMP.exe (UO: CoDUOSP.exe y CoDUOMP.exe).
     pub steam_applaunch: bool,
     pub valve_gamedir: &'static str,
     /// Valve: filtro crudo del master; vacío = \\appid\\{valve_appid}. Con `valve_gamedir`

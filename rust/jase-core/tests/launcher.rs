@@ -296,7 +296,7 @@ fn steam_copy_of_cod1_goes_through_steam_applaunch() {
             .filter(|x| x.steam_applaunch)
             .map(|x| (x.id, x.steam_appid))
             .collect::<Vec<_>>(),
-        vec![("cod1", 2620)]
+        vec![("cod1", 2620), ("coduo", 2640)]
     );
 }
 
